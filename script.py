@@ -1,4 +1,5 @@
 from itu_classes import *
+from primordial_data_classes import Primordial
 import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -47,9 +48,7 @@ def getSimpleDamage(dice_pool_dict, dice_combination, kratos_pool):
 
 	return damage_dict
 
-def SimpleDamageText(dice_pool_dict, dice_combination, kratos_pool):
-	dicePool = dice_pool_dict[dice_combination]
-	damage_dict = getSimpleDamage(dice_pool_dict, dice_combination, kratos_pool)
+def SimpleDamageText(dicePool, damage_dict, kratos_pool):
 	final = "If you roll " + dicePool.DiceText() + ", and your Kratos table is"
 
 	# conditional leading newline. "your Kratos table is empty" does not need a newline
@@ -67,9 +66,20 @@ def SimpleDamageText(dice_pool_dict, dice_combination, kratos_pool):
 		final += " > " + perc_str + " of\t" + dmg_str + "\n"
 	return final
 
+# Intermediate step - collapses a damage distribution (e.g. from getSimpleDamage) to a success expectation value
+def collapseDamageToSuccess(damage_dict, card, crit = False, wep = None):
+	total_mult = 0
+	total_value = 0
+
+	for damage, mult in damage_dict.items():
+		total_value += mult * card.damageResult(damage, crit, wep)
+		total_mult += mult
+
+	return total_value / total_mult
+
 """
 TODO Development Plan:
-1. Given damage dict and BP CARD, calculate success chance (relatively quick; collapse damage distribution to 0-1)
+X  Given damage dict and BP CARD, calculate success chance (relatively quick; collapse damage distribution to 0-1)
 2. Given initial rolls, BP CARD, # of rerolls, calculate best rerolls and full success chance (IRL: after drawing BP card)
 2. Given initial rolls, BP deck, # of rerolls, calculate best rerolls and full success chance (intermediate step, for other calcs)
 3. Given initial dice pool, BP deck, # of rerolls, calculate success chance (IRL: after fate rerolls, before drawing BP)
@@ -78,15 +88,28 @@ TODO Development Plan:
 """
 
 dice_pool_dict = {}
+dice_tuple = (3, 2, 0)
 
-testDicePool = DiePool((3,2,0), dice_pool_dict, ignore_dots=True)
+testDicePool = DiePool(dice_tuple, dice_pool_dict, ignore_dots=True)
 
 print(testDicePool.SymbolMultiplicityText())
 
 testKratosPool = KratosPool(brk = 4)
 
-print(SimpleDamageText(dice_pool_dict, (3,2,0), testKratosPool))
+damage_dict = getSimpleDamage(dice_pool_dict, dice_tuple, testKratosPool)
 
+print(SimpleDamageText(testDicePool, damage_dict, testKratosPool))
+
+print("Against Hekaton's BP 3s:")
+hekky = Primordial(name = "Hekaton")
+success_fmt = "{}: {:.00%}"
+
+for card in hekky.BPs:
+	if card.BPlevel == 3:
+		formatted = success_fmt.format(card.name, collapseDamageToSuccess(damage_dict, card))
+		print(formatted)
+		#print(card.name + ": " + str(card.AT_base) + " || " + str(card.result_ratings['F']) + " / " + str(card.result_ratings['W']) + " / " + str(card.result_ratings['C']))
+		#print()
 
 """
 Kratos Tokens:

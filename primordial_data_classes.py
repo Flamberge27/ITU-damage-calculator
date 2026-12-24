@@ -41,12 +41,12 @@ def getHekaton(level = 1):
 		BPCard("Muscular Biceps Thighs", AT=5, lvl = 2),
 		BPCard("Calcified Maze Places", goodness={'W': 0, 'C': 2}, AT=6, lvl = 2),		# crit loot, might rather fail to keep it possible
 
-		BPCard("Hand-Head", At=5, lvl=3),
-		BPCard("Spinal Finger Column", At=5, lvl=3),
-		BPCard("Drum-Heart", At=6, lvl=3),										# debatably could be in 3 territory
-		BPCard("One In a Hundred", goodness={'C': 3}, At=6, lvl=3),				# BP3 with crit for +1 wound
-		BPCard("Humanity", At=7, lvl=3),										# could be a 3
-		BPCard("Corruption's Root", goodness={'C': 3}, At=8, lvl=3)				# deathblow
+		BPCard("Hand-Head", AT=5, lvl=3),
+		BPCard("Spinal Finger Column", AT=5, lvl=3),
+		BPCard("Drum-Heart", AT=6, lvl=3),										# debatably could be in 3 territory
+		BPCard("One In a Hundred", goodness={'C': 3}, AT=6, lvl=3),				# BP3 with crit for +1 wound
+		BPCard("Humanity", AT=7, lvl=3),										# could be a 3
+		BPCard("Corruption's Root", goodness={'C': 3}, AT=8, lvl=3)				# deathblow
 	]
 	for BP in BPs:
 		BP.AT_base += at_mod

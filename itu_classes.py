@@ -1,5 +1,7 @@
 import random
 
+# These are classes for actual physical objects from the ITU games
+
 def addStrPiece(base_string, delim, quantity, text):
 	ret_str = ""
 
@@ -271,10 +273,15 @@ class BPCard():
 	Returns:
 		one number, about your exact result
 	# """
-	def damageResult(self, damage, crit = False, wep_traits = [], failRating = -2):
+	def damageResult(self, damage, crit = False, wep = None, failRating = -2):
 		result = -1
 
 		AT = self.AT_base
+
+		if wep is None:
+			wep_traits = []
+		else:
+			wep_traits = wep.traits
 
 		# damage mod calculations
 		# for now, only Hardened is implemented as an example
@@ -294,5 +301,5 @@ class BPCard():
 		else:
 			result = max(self.result_ratings['F'], failRating)		# this is why it's important not to set diversionRating if no diversions are in the pool
 
-
+		return result
 		
