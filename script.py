@@ -67,6 +67,16 @@ def SimpleDamageText(dice_pool_dict, dice_combination, kratos_pool):
 		final += " > " + perc_str + " of\t" + dmg_str + "\n"
 	return final
 
+"""
+TODO Development Plan:
+1. Given damage dict and BP CARD, calculate success chance (relatively quick; collapse damage distribution to 0-1)
+2. Given initial rolls, BP CARD, # of rerolls, calculate best rerolls and full success chance (IRL: after drawing BP card)
+2. Given initial rolls, BP deck, # of rerolls, calculate best rerolls and full success chance (intermediate step, for other calcs)
+3. Given initial dice pool, BP deck, # of rerolls, calculate success chance (IRL: after fate rerolls, before drawing BP)
+4. Given weapon stats, BP deck, # of rerolls, calculate success chance by Fate rerolls (IRL: before fate rerolls)
+5. Calculate different opening/break distributions (2D table?)
+"""
+
 dice_pool_dict = {}
 
 testDicePool = DiePool((3,2,0), dice_pool_dict, ignore_dots=True)
